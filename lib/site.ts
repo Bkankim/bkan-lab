@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import frontend from '@/data/frontend.json';
 import motion from '@/data/motion.json';
+import jachwi from '@/data/jachwi-2612.json';
+import { headline, OG_VERSION } from '@/components/jachwi/headline';
+import type { JachwiData } from '@/components/jachwi/types';
 
 export const SITE = 'https://lab.bkan.dev';
 export const OG_IMAGE = `${SITE}/assets/og-lab.png?v=2`;
@@ -43,7 +46,16 @@ export type Section = {
   cards: Card[];
 };
 
-export const sections: Section[] = [frontend as Section, motion as Section];
+// 재조사로 숫자가 바뀌는 카드는 미리보기 alt·이미지 버전을 data에서 채운다(jachwi 02 UX 3.2 '머리 숫자')
+const live: Record<string, Pick<Card, 'image' | 'alt'>> = {
+  'jachwi-2612': {
+    image: `/frontend/jachwi-2612/og.jpg?v=${OG_VERSION}`,
+    alt: headline(jachwi as unknown as JachwiData).alt,
+  },
+};
+const withLive = (s: Section): Section => ({ ...s, cards: s.cards.map((c) => (live[c.slug] ? { ...c, ...live[c.slug] } : c)) });
+
+export const sections: Section[] = [withLive(frontend as Section), motion as Section];
 
 export function getSection(slug: string): Section {
   const found = sections.find((s) => s.slug === slug);

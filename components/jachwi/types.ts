@@ -56,7 +56,6 @@ export type MarketRow = { dong: string; kinds: { kind: string; n: number; p25: n
 
 export type JachwiData = {
   asof: string;
-  tagline: string;
   origin: { address: string; station: string; walk: string; lat: number; lon: number };
   funnel: { label: string; n: number; why: string }[];
   market: MarketRow[];

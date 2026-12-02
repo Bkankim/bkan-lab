@@ -9,6 +9,7 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import { FloorStack, UseLegend } from './FloorStack';
 import { computeCost } from './cost';
+import { headline } from './headline';
 import { SRC_LABEL, type Grade, type JachwiData, type Listing } from './types';
 
 const md = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
@@ -49,7 +50,8 @@ const Big = ({ children }: { children: ReactNode }) => (
 );
 
 export function Hero({ d }: { d: JachwiData }) {
-  const ok = d.grades.find((g) => g.key === '○')?.count ?? 0;
+  const h = headline(d);
+  const ok = h.to;
   const okRows = d.listings.filter((l) => l.grade === '○');
   const med = Math.round(median(okRows.map((l) => l.real)));
   return (
@@ -58,7 +60,7 @@ export function Hero({ d }: { d: JachwiData }) {
         자취방 감정서 · {d.origin.station} · {d.update ? `${d.update.prev} 첫 조사, ${d.update.asof} 갱신` : `${d.asof} 수집`}
       </Typography>
       <Typography variant="h1" sx={{ mt: 2, mb: 3 }}>
-        {d.tagline}
+        {h.tagline}
       </Typography>
       <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640 }}>
         출발지는 {d.origin.address}이다({d.origin.station} {d.origin.walk}).
@@ -80,7 +82,7 @@ export function Hero({ d }: { d: JachwiData }) {
         sx={{ mt: 5, display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: 'repeat(4, 1fr)' }, gap: 3, borderTop: 2, borderColor: 'text.primary', pt: 2 }}
       >
         {[
-          ['모은 매물', `${won(d.funnel[0].n)}건`],
+          [h.fromLabel, `${won(h.from)}건`],
           [d.update ? '지금 정상 주택' : '정상 주택', `${ok}건`],
           ['정상 주택 실부담 중앙값', `월 ${med}만원`],
           ['겨울 공과금 별도', `월 ${d.fee.utilities.winter[0]}~${d.fee.utilities.winter[1]}만원`],
