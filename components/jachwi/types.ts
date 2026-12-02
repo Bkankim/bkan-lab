@@ -36,6 +36,8 @@ export type Listing = {
   coord: { lat: number; lon: number; approx: boolean } | null;
   /** 상세 설명에 '전입 가능'이 적힌 경우만 '가능'. null은 언급 없음(문의 필요) */
   junip: '가능' | null;
+  /** 재조사 상태(02 UX 3절). kept: 이전 조사부터 있던 매물(가격은 새 값), new: 재조사에서 새로 나온 매물 */
+  status?: 'kept' | 'new';
 };
 
 export type Trap = {
@@ -67,6 +69,19 @@ export type JachwiData = {
   traps: Trap[];
   grades: { key: Grade; count: number; label: string }[];
   listings: Listing[];
+  /** 마지막 재조사 요약(02 UX 3절 update) */
+  update?: {
+    prev: string;
+    asof: string;
+    scanned: number;
+    fresh: number;
+    /** 이전 후보 중 같은 방이 새 매물 번호로 다시 올라와 이어 붙인 건수 */
+    relisted: number;
+    fresh_judged: number;
+    kept: { '○': number; '△': number; '○_prev': number; '△_prev': number };
+    new: Record<Grade, number>;
+    removed: Pick<Listing, 'src' | 'url' | 'dong' | 'jibun' | 'deposit' | 'rent' | 'fee' | 'real' | 'floor' | 'grade'>[];
+  };
 };
 
 export const SRC_LABEL: Record<Listing['src'], string> = { naver: '네이버', zigbang: '직방', dabang: '다방', peterpan: '피터팬' };

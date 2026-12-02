@@ -5,7 +5,7 @@ import GlobalStyles from '@mui/material/GlobalStyles';
 import ScopedCssBaseline from '@mui/material/ScopedCssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './theme';
-import { CostSection, FunnelSection, Hero, MarketSection, PlanSection, ShortlistSection, SourceNote, TrapSection } from './sections';
+import { CostSection, FunnelSection, Hero, MarketSection, PlanSection, ShortlistSection, SourceNote, TrapSection, UpdateSection } from './sections';
 import type { JachwiData } from './types';
 
 export function JachwiPage({ d }: { d: JachwiData }) {
@@ -16,6 +16,7 @@ export function JachwiPage({ d }: { d: JachwiData }) {
       <ScopedCssBaseline sx={{ minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary' }}>
         <Box component="main" sx={{ maxWidth: 1080, mx: 'auto', px: { xs: 2, sm: 3, md: 4 }, pb: 10 }}>
           <Hero d={d} />
+          <UpdateSection d={d} />
           <MarketSection d={d} />
           <FunnelSection d={d} />
           <TrapSection d={d} />

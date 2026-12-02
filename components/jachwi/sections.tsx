@@ -11,6 +11,7 @@ import { FloorStack, UseLegend } from './FloorStack';
 import { computeCost } from './cost';
 import { SRC_LABEL, type Grade, type JachwiData, type Listing } from './types';
 
+const md = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
 const won = (n: number) => `${Math.round(n).toLocaleString('ko-KR')}`;
 const median = (xs: number[]) => {
   const v = [...xs].sort((a, b) => a - b);
@@ -54,7 +55,7 @@ export function Hero({ d }: { d: JachwiData }) {
   return (
     <Box component="header" sx={{ pt: { xs: 6, md: 10 }, pb: { xs: 5, md: 8 } }}>
       <Typography variant="overline" color="text.secondary" component="p">
-        자취방 감정서 · {d.origin.station} · {d.asof} 수집
+        자취방 감정서 · {d.origin.station} · {d.update ? `${d.update.prev} 첫 조사, ${d.update.asof} 갱신` : `${d.asof} 수집`}
       </Typography>
       <Typography variant="h1" sx={{ mt: 2, mb: 3 }}>
         {d.tagline}
@@ -67,6 +68,12 @@ export function Hero({ d }: { d: JachwiData }) {
         반지하·전입 불가·근생·고시원·옥탑을 차례로 걸러서 건축물대장상 정상 주택만 남겼다.
         <br />
         남은 후보는 카카오맵 대중교통 최단 경로로 잰 출퇴근 시간이 모두 30분 안이다.
+        {d.update && (
+          <>
+            <br />
+            {md(d.update.asof)}에 다시 모아 사라진 방은 빼고 새로 나온 방을 더했다. 지금 정상 주택은 {ok}건이다.
+          </>
+        )}
       </Typography>
       <Box
         component="dl"
@@ -74,7 +81,7 @@ export function Hero({ d }: { d: JachwiData }) {
       >
         {[
           ['모은 매물', `${won(d.funnel[0].n)}건`],
-          ['정상 주택', `${ok}건`],
+          [d.update ? '지금 정상 주택' : '정상 주택', `${ok}건`],
           ['정상 주택 실부담 중앙값', `월 ${med}만원`],
           ['겨울 공과금 별도', `월 ${d.fee.utilities.winter[0]}~${d.fee.utilities.winter[1]}만원`],
         ].map(([k, v]) => (
@@ -92,6 +99,70 @@ export function Hero({ d }: { d: JachwiData }) {
   );
 }
 
+// 02 UX 1절 1.5단계: 재조사에서 사라진 이전 후보(이미 계약됐을 가능성이 큰 방)와 새로 나온 정상 주택 수
+export function UpdateSection({ d }: { d: JachwiData }) {
+  const u = d.update;
+  if (!u) return null;
+  const facts: [string, string, string][] = [
+    ['남은 이전 ○', `${u.kept['○']}건`, `${u.kept['○_prev']}건 중. 새 매물 번호로 다시 올라온 방 포함`],
+    ['남은 이전 △', `${u.kept['△']}건`, `${u.kept['△_prev']}건 중`],
+    ['새로 나온 ○', `${u.new['○']}건`, `새 매물 ${won(u.fresh)}건 중 월세 60 이하·지상층 ${u.fresh_judged}건을 판정`],
+    ['새로 나온 △', `${u.new['△']}건`, '층 모호·쪼개기 의심 등'],
+  ];
+  return (
+    <Section
+      no={1}
+      id="update"
+      title={`${md(u.asof)}에 다시 보니`}
+      figure={<>{md(u.prev)} 정상 주택 <Big>{u.kept['○_prev']}</Big>건 중 <Big>{u.kept['○']}</Big>건이 아직 매물로 있다.<br />새로 나온 매물에서 정상 주택 <Big>{u.new['○']}</Big>건을 더 찾았다.</>}
+    >
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 2fr' }, gap: { xs: 4, md: 4 } }}>
+        <Box component="dl" sx={{ m: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3, alignContent: 'start' }}>
+          {facts.map(([k, v, sub]) => (
+            <Box key={k}>
+              <Typography component="dt" variant="overline" color="text.secondary">
+                {k}
+              </Typography>
+              <Typography component="dd" variant="num" sx={{ m: 0, fontSize: { xs: '1.4rem', md: '1.9rem' }, display: 'block', color: k.endsWith('○') ? 'use.home' : 'text.primary' }}>
+                {v}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {sub}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
+        <Box>
+          <Typography variant="h3" sx={{ mb: 1 }}>
+            사라진 이전 후보 {u.removed.length}건
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+            {md(u.asof)} 수집에서 보이지 않은 ○·△ 매물이다. 같은 방이 다른 번호로 다시 올라온 경우는 빼고 셌다. 직방 매물은 거래 종료로 확인했다. 이미 계약됐을 가능성이 크니 문의 목록에서 뺀다.
+          </Typography>
+          <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, columns: { xs: 1, sm: 2 }, columnGap: 4 }}>
+            {u.removed.map((r) => (
+              <Box component="li" key={r.url} sx={{ breakInside: 'avoid', display: 'grid', gridTemplateColumns: '20px 1fr auto', gap: 1, py: 0.75, borderBottom: 1, borderColor: 'divider', alignItems: 'baseline' }}>
+                <Typography variant="body2" color={r.grade === '○' ? 'use.home' : 'text.secondary'} sx={{ fontWeight: 700 }}>
+                  {r.grade}
+                </Typography>
+                <Typography variant="body2">
+                  {r.dong} {r.jibun ?? ''}{' '}
+                  <Typography component="span" variant="num" color="text.secondary">
+                    {won(r.deposit)}/{r.rent}
+                  </Typography>
+                </Typography>
+                <Link href={r.url} target="_blank" rel="noopener" variant="body2" aria-label={`사라진 매물 ${r.dong} ${r.jibun ?? ''} ${SRC_LABEL[r.src]}에서 열기`}>
+                  {SRC_LABEL[r.src]} ↗
+                </Link>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </Box>
+    </Section>
+  );
+}
+
 export function MarketSection({ d }: { d: JachwiData }) {
   // 축 최대값은 데이터의 상위 25% 최댓값을 20 단위로 올린 값
   const max = Math.ceil(Math.max(...d.market.flatMap((m) => m.kinds.map((k) => k.p75))) / 20) * 20;
@@ -105,7 +176,7 @@ export function MarketSection({ d }: { d: JachwiData }) {
   const askOt = median(d.asking.map((a) => a.officetel));
   return (
     <Section
-      no={1}
+      no={2}
       id="market"
       title="이 동네 원룸 시세"
       figure={
@@ -194,7 +265,7 @@ export function MarketSection({ d }: { d: JachwiData }) {
 export function FunnelSection({ d }: { d: JachwiData }) {
   const top = d.funnel[0].n;
   return (
-    <Section no={2} id="funnel" title={`왜 ${d.funnel.at(-1)?.n}개인가`} figure={<><Big>{won(top)}</Big>건에서 <Big>{d.funnel.at(-1)?.n}</Big>건이 남았다. 남은 비율은 {(((d.funnel.at(-1)?.n ?? 0) / top) * 100).toFixed(1)}%다.</>}>
+    <Section no={3} id="funnel" title={`왜 ${d.funnel.at(-1)?.n}개인가`} figure={<><Big>{won(top)}</Big>건에서 <Big>{d.funnel.at(-1)?.n}</Big>건이 남았다. 남은 비율은 {(((d.funnel.at(-1)?.n ?? 0) / top) * 100).toFixed(1)}%다.</>}>
       <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0, display: 'grid', gap: 2 }}>
         {d.funnel.map((s, i) => (
           <Box component="li" key={s.label} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: 0.5, md: 3 }, alignItems: 'center' }}>
@@ -223,7 +294,7 @@ export function FunnelSection({ d }: { d: JachwiData }) {
 
 export function TrapSection({ d }: { d: JachwiData }) {
   return (
-    <Section no={3} id="traps" title="싼 방은 왜 싼가" figure={<>1,000/50대 방을 건축물대장과 맞춰 보면 이렇게 나온다.<br />매물 화면에 적힌 층은 대장에 기록된 층과 다를 수 있다.</>}>
+    <Section no={4} id="traps" title="싼 방은 왜 싼가" figure={<>1,000/50대 방을 건축물대장과 맞춰 보면 이렇게 나온다.<br />매물 화면에 적힌 층은 대장에 기록된 층과 다를 수 있다.</>}>
       <Box sx={{ mb: 3 }}>
         <UseLegend />
       </Box>
@@ -285,7 +356,7 @@ export function CostSection({ d }: { d: JachwiData }) {
   ];
   return (
     <Section
-      no={4}
+      no={5}
       id="cost"
       title="실제로 나가는 돈"
       figure={
@@ -396,6 +467,11 @@ function ListingRow({ l, origin }: { l: Listing; origin: JachwiData['origin'] })
         <Typography variant="overline" color="text.secondary">
           {l.jibun ?? '지번 없음'}
         </Typography>
+        {l.status === 'new' && (
+          <Typography variant="overline" component="p" color="primary" sx={{ fontWeight: 700, lineHeight: 1.4 }}>
+            새 매물
+          </Typography>
+        )}
       </Box>
       <Box>
         <Typography variant="num">
@@ -478,7 +554,7 @@ export function ShortlistSection({ d }: { d: JachwiData }) {
   // 02 UX 원칙 4: 정렬은 실부담 오름차순 고정(판정을 여럿 골라도 섞어서 정렬)
   const rows = d.listings.filter((l) => on.includes(l.grade)).sort((a, b) => a.real - b.real);
   return (
-    <Section no={5} id="shortlist" title="후보" figure={<>판정별로 골라 볼 수 있다. 정렬은 실부담 순이다.<br />출퇴근 시간은 카카오맵 대중교통 최단 경로 기준이며, 잰 곳만 나온다.</>}>
+    <Section no={6} id="shortlist" title="후보" figure={<>판정별로 골라 볼 수 있다. 정렬은 실부담 순이다.<br />출퇴근 시간은 카카오맵 대중교통 최단 경로 기준이며, 잰 곳만 나온다.</>}>
       <ToggleButtonGroup value={on} onChange={(_, v: Grade[]) => setOn(v.length ? v : on)} size="small" aria-label="판정 고르기" sx={{ flexWrap: 'wrap', mb: 2 }}>
         {d.grades.map((g) => (
           <ToggleButton key={g.key} value={g.key} aria-label={g.label}>
@@ -499,7 +575,7 @@ export function ShortlistSection({ d }: { d: JachwiData }) {
         ))}
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-        {rows.length}건. 상세 설명까지 읽어 반지하·전입 불가·위반건축물 매물을 뺐다. '전입 가능 명시'가 없는 매물은 전입이 되는지 문의 때 꼭 확인한다. 건물 단면에서 빨간 테두리로 표시한 곳이 매물의 층이다(층이 저·중·고로만 나온 매물은 표시하지 않았다).
+        {rows.length}건. 상세 설명까지 읽어 반지하·전입 불가·위반건축물 매물을 뺐다. '전입 가능 명시'가 없는 매물은 전입이 되는지 문의 때 꼭 확인한다. 건물 단면에서 빨간 테두리로 표시한 곳이 매물의 층이다(층이 저·중·고로만 나온 매물은 표시하지 않았다).{d.update ? ` '새 매물'은 ${md(d.update.asof)} 재조사에서 새로 나온 매물이고, 중개사무소 연락처는 모으지 않았다.` : ''}
       </Typography>
     </Section>
   );
@@ -517,7 +593,7 @@ const PLAN = [
 
 export function PlanSection() {
   return (
-    <Section no={6} id="plan" title="언제 무엇을" figure={<>12월은 자격을 만드는 달,<br />돈은 2027년에 신청해서 받는다.</>}>
+    <Section no={7} id="plan" title="언제 무엇을" figure={<>12월은 자격을 만드는 달,<br />돈은 2027년에 신청해서 받는다.</>}>
       <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {PLAN.map((p) => (
           <Box component="li" key={p.when + p.what} sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '160px 1fr 1.4fr' }, gap: { xs: 0.25, md: 3 }, py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
@@ -544,10 +620,10 @@ export function SourceNote({ d }: { d: JachwiData }) {
     </Link>
   );
   return (
-    <Section no={7} id="sources" title="근거와 한계">
+    <Section no={8} id="sources" title="근거와 한계">
       <Box component="ul" sx={{ pl: 2.5, m: 0, color: 'text.secondary', '& li': { mb: 1 } }}>
         <Typography component="li" variant="body2">
-          매물: 네이버부동산·직방·다방·피터팬, {d.asof} 수집. 다방은 15페이지까지만 수집했고, 피터팬은 정렬이 무작위라서 누락이 있다. 당근부동산은 수집에 실패했다.
+          매물: 네이버부동산·직방·다방·피터팬, {d.update ? `${d.update.prev} 첫 수집, ${d.update.asof} 재수집(플랫폼 매물 번호로 비교)` : `${d.asof} 수집`}. 다방은 15페이지까지만 수집했고, 피터팬은 정렬이 무작위라서 누락이 있다. 당근부동산은 수집에 실패했다.
         </Typography>
         <Typography component="li" variant="body2">
           시세: 국토교통부 전월세 실거래(강남·서초·송파, 2026년 8~10월).
