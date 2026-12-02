@@ -549,19 +549,43 @@ function ListingRow({ l, origin }: { l: Listing; origin: JachwiData['origin'] })
   );
 }
 
+// 02 UX 원칙 4: 정렬은 실부담순(기본)과 가까운순 두 가지. 가까운순은 카카오맵 대중교통 출퇴근 분(commute) 오름차순이고,
+// 잰 값이 없는 매물은 맨 뒤로 보낸다. 같은 값끼리는 실부담순으로 다시 줄 세운다
+type SortKey = 'real' | 'near';
+// 화면에서는 숨기고 스크린리더에는 남긴다(display:none 금지)
+const visuallyHidden = { position: 'absolute', width: '1px', height: '1px', m: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap' } as const;
+const SORT_LABEL: Record<SortKey, string> = { real: '실부담순', near: '가까운순' };
+const byReal = (a: Listing, b: Listing) => a.real - b.real;
+const byNear = (a: Listing, b: Listing) => (a.commute ?? Infinity) - (b.commute ?? Infinity) || byReal(a, b);
+
 export function ShortlistSection({ d }: { d: JachwiData }) {
   const [on, setOn] = useState<Grade[]>(['○']);
-  // 02 UX 원칙 4: 정렬은 실부담 오름차순 고정(판정을 여럿 골라도 섞어서 정렬)
-  const rows = d.listings.filter((l) => on.includes(l.grade)).sort((a, b) => a.real - b.real);
+  const [sort, setSort] = useState<SortKey>('real');
+  // 판정을 여럿 골라도 섞어서 정렬한다
+  const rows = d.listings.filter((l) => on.includes(l.grade)).sort(sort === 'near' ? byNear : byReal);
+  const unmeasured = sort === 'near' ? rows.filter((l) => l.commute == null).length : 0;
   return (
-    <Section no={6} id="shortlist" title="후보" figure={<>판정별로 골라 볼 수 있다. 정렬은 실부담 순이다.<br />출퇴근 시간은 카카오맵 대중교통 최단 경로 기준이며, 잰 곳만 나온다.</>}>
-      <ToggleButtonGroup value={on} onChange={(_, v: Grade[]) => setOn(v.length ? v : on)} size="small" aria-label="판정 고르기" sx={{ flexWrap: 'wrap', mb: 2 }}>
-        {d.grades.map((g) => (
-          <ToggleButton key={g.key} value={g.key} aria-label={g.label}>
-            {g.key} {g.label} · {g.count}
-          </ToggleButton>
-        ))}
-      </ToggleButtonGroup>
+    <Section no={6} id="shortlist" title="후보" figure={<>판정별로 골라 보고, 실부담순이나 가까운순으로 줄 세운다.<br />출퇴근 시간은 카카오맵 대중교통 최단 경로 기준이며, 잰 곳만 나온다.</>}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center', mb: 2 }}>
+        <ToggleButtonGroup value={on} onChange={(_, v: Grade[]) => setOn(v.length ? v : on)} size="small" aria-label="판정 고르기" sx={{ flexWrap: 'wrap' }}>
+          {d.grades.map((g) => (
+            <ToggleButton key={g.key} value={g.key} aria-label={g.label}>
+              {g.key} {g.label} · {g.count}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+        <ToggleButtonGroup value={sort} exclusive onChange={(_, v: SortKey | null) => v && setSort(v)} size="small" aria-label="정렬">
+          {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+            <ToggleButton key={k} value={k}>
+              {SORT_LABEL[k]}
+            </ToggleButton>
+          ))}
+        </ToggleButtonGroup>
+      </Box>
+      {/* 정렬·필터를 바꿀 때 결과를 한 번만 읽어 준다(목록에 aria-live를 걸지 않는다) */}
+      <Box component="p" role="status" sx={visuallyHidden}>
+        {SORT_LABEL[sort]}, {rows.length}건
+      </Box>
       <Box sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '28px 110px 1.4fr 92px 96px 1.6fr 76px', gap: 2, pb: 1, borderBottom: 2, borderColor: 'text.primary' }}>
         {['', '위치', '보증금/월세+관리비', '실부담', '출퇴근', '건축물대장', ''].map((h, i) => (
           <Typography key={i} variant="overline" color="text.secondary">
@@ -575,7 +599,7 @@ export function ShortlistSection({ d }: { d: JachwiData }) {
         ))}
       </Box>
       <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
-        {rows.length}건. 상세 설명까지 읽어 반지하·전입 불가·위반건축물 매물을 뺐다. '전입 가능 명시'가 없는 매물은 전입이 되는지 문의 때 꼭 확인한다. 건물 단면에서 빨간 테두리로 표시한 곳이 매물의 층이다(층이 저·중·고로만 나온 매물은 표시하지 않았다).{d.update ? ` '새 매물'은 ${md(d.update.asof)} 재조사에서 새로 나온 매물이고, 중개사무소 연락처는 모으지 않았다.` : ''}
+        {rows.length}건.{unmeasured ? ` 출퇴근을 재지 않은 ${unmeasured}건은 맨 뒤에 실부담순으로 두었다.` : ''} 상세 설명까지 읽어 반지하·전입 불가·위반건축물 매물을 뺐다. '전입 가능 명시'가 없는 매물은 전입이 되는지 문의 때 꼭 확인한다. 건물 단면에서 빨간 테두리로 표시한 곳이 매물의 층이다(층이 저·중·고로만 나온 매물은 표시하지 않았다).{d.update ? ` '새 매물'은 ${md(d.update.asof)} 재조사에서 새로 나온 매물이고, 중개사무소 연락처는 모으지 않았다.` : ''}
       </Typography>
     </Section>
   );
