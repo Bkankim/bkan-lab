@@ -72,6 +72,8 @@ export type JachwiData = {
   update?: {
     prev: string;
     asof: string;
+    /** 이 판을 만든 스냅샷 폴더(update_rerun.py가 두 번 돌지 않게 확인) */
+    snap?: string;
     scanned: number;
     fresh: number;
     /** 이전 후보 중 같은 방이 새 매물 번호로 다시 올라와 이어 붙인 건수 */

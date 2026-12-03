@@ -3,7 +3,7 @@
 import type { JachwiData } from './types';
 
 /** og.jpg(첫 화면 캡처)를 다시 찍을 때만 올린다. page.tsx와 목록 카드가 같이 쓴다 */
-export const OG_VERSION = 3;
+export const OG_VERSION = 4;
 
 const md = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
 
