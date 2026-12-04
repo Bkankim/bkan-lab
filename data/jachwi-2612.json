@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-03",
+ "asof": "2026-12-04",
  "origin": {
   "address": "서울 강남구 논현로30길 51",
   "station": "3호선 매봉역",
@@ -505,17 +505,17 @@
  "grades": [
   {
    "key": "○",
-   "count": 42,
+   "count": 41,
    "label": "정상 주택, 그 층이 주거"
   },
   {
    "key": "△",
-   "count": 64,
+   "count": 63,
    "label": "층 모호·지하 주거·업무시설 오피스텔"
   },
   {
    "key": "?",
-   "count": 74,
+   "count": 82,
    "label": "대장 확인 필요"
   },
   {
@@ -525,7 +525,7 @@
   },
   {
    "key": "✕",
-   "count": 47,
+   "count": 49,
    "label": "비주거 층·대장에 없는 층·옥탑"
   }
  ],
@@ -1796,73 +1796,6 @@
    "coord": {
     "lat": 37.46927,
     "lon": 127.043027,
-    "approx": false
-   },
-   "junip": null,
-   "status": "kept"
-  },
-  {
-   "src": "naver",
-   "url": "https://fin.land.naver.com/articles/2659318233",
-   "dong": "역삼동",
-   "jibun": "752-40",
-   "deposit": 1000,
-   "rent": 55,
-   "fee": 15,
-   "real": 70,
-   "m2": 16.07,
-   "floor": "2/5",
-   "grade": "○",
-   "note": "공동주택, 지상5층, 가구0·세대22, 승인2010, 2층 다세대주택(다세대주택(7세대))",
-   "text": "아크빌 강남역 도보 10분  깔끔한구조 풀옵션 가성비최상",
-   "built": "2010",
-   "commute": 24,
-   "building": {
-    "main": "공동주택",
-    "ground": 5,
-    "under": 0,
-    "households": 22,
-    "approved": "2010",
-    "floors": [
-     {
-      "n": 1,
-      "use": "home",
-      "label": "계단실"
-     },
-     {
-      "n": 2,
-      "use": "home",
-      "label": "다세대주택(7세대)"
-     },
-     {
-      "n": 3,
-      "use": "home",
-      "label": "다세대주택(7세대)"
-     },
-     {
-      "n": 4,
-      "use": "home",
-      "label": "다세대주택(7세대)"
-     },
-     {
-      "n": 5,
-      "use": "home",
-      "label": "다세대주택(1세대)"
-     },
-     {
-      "n": 99,
-      "use": "home",
-      "label": "옥탑(연면적 제외)"
-     }
-    ]
-   },
-   "broker": {
-    "name": "강남뷰공인중개사사무소",
-    "phone": "02-556-0993"
-   },
-   "coord": {
-    "lat": 37.494611,
-    "lon": 127.033971,
     "approx": false
    },
    "junip": null,
@@ -3674,6 +3607,60 @@
   },
   {
    "src": "naver",
+   "url": "https://fin.land.naver.com/articles/2665831415",
+   "dong": "역삼동",
+   "jibun": "732-11",
+   "deposit": 500,
+   "rent": 40,
+   "fee": 10,
+   "real": 48,
+   "m2": 20,
+   "floor": "저/3",
+   "grade": "△",
+   "note": "단독주택, 지상3, 승인1994, 층 '저' 모호, 지상층 용도 다가구주택(1가구)/다가구주택(5가구) → 층 모호라 △",
+   "text": " 초가성비 풀옵션 깔끔한 분리형 원룸 역삼역 조용한 주",
+   "built": "1994",
+   "commute": 22,
+   "building": {
+    "main": "단독주택",
+    "ground": 3,
+    "under": 1,
+    "households": 16,
+    "approved": "1994",
+    "floors": [
+     {
+      "n": -1,
+      "use": "under",
+      "label": "다가구주택(5가구)"
+     },
+     {
+      "n": 1,
+      "use": "home",
+      "label": "다가구주택(5가구)"
+     },
+     {
+      "n": 2,
+      "use": "home",
+      "label": "다가구주택(5가구)"
+     },
+     {
+      "n": 3,
+      "use": "home",
+      "label": "다가구주택(1가구)"
+     }
+    ]
+   },
+   "broker": null,
+   "coord": {
+    "lat": 37.4980207602635,
+    "lon": 127.042448651233,
+    "approx": false
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "naver",
    "url": "https://fin.land.naver.com/articles/2663814029",
    "dong": "대치동",
    "jibun": "959-18",
@@ -4552,65 +4539,6 @@
   },
   {
    "src": "naver",
-   "url": "https://fin.land.naver.com/articles/2659282696",
-   "dong": "역삼동",
-   "jibun": "689-21",
-   "deposit": 300,
-   "rent": 55,
-   "fee": 7,
-   "real": 58,
-   "m2": 27.37,
-   "floor": "저/5",
-   "grade": "△",
-   "note": "공동주택, 지상4, 승인2002, 층 '저' 모호, 지상층 용도 계단실/다세대주택(2세대)/다세대주택(3세대)/제2종근린생활시설(사무소)",
-   "text": " ",
-   "built": "2002",
-   "commute": 21,
-   "building": {
-    "main": "공동주택",
-    "ground": 4,
-    "under": 1,
-    "households": 8,
-    "approved": "2002",
-    "floors": [
-     {
-      "n": -1,
-      "use": "under",
-      "label": "다세대주택(3세대)"
-     },
-     {
-      "n": 1,
-      "use": "home",
-      "label": "계단실"
-     },
-     {
-      "n": 2,
-      "use": "home",
-      "label": "다세대주택(3세대)"
-     },
-     {
-      "n": 3,
-      "use": "home",
-      "label": "다세대주택(2세대)"
-     },
-     {
-      "n": 4,
-      "use": "shop",
-      "label": "제2종근린생활시설(사무소)"
-     }
-    ]
-   },
-   "broker": null,
-   "coord": {
-    "lat": 37.5058087894303,
-    "lon": 127.041928397111,
-    "approx": false
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "naver",
    "url": "https://fin.land.naver.com/articles/2661364455",
    "dong": "도곡동",
    "jibun": "954-9",
@@ -5106,8 +5034,8 @@
    "dong": "양재동",
    "jibun": "391-18",
    "deposit": 1000,
-   "rent": 60,
-   "fee": 5,
+   "rent": 65,
+   "fee": 0,
    "real": 65,
    "m2": 21.49,
    "floor": "고/5",
@@ -6550,65 +6478,6 @@
   },
   {
    "src": "naver",
-   "url": "https://fin.land.naver.com/articles/2659456318",
-   "dong": "역삼동",
-   "jibun": "691-10",
-   "deposit": 1000,
-   "rent": 60,
-   "fee": 10,
-   "real": 70,
-   "m2": 27.84,
-   "floor": "저/3",
-   "grade": "△",
-   "note": "단독주택, 지상3, 승인2000, 층 '저' 모호, 지상층 용도 다가구주택(2가구)/다가구주택(4가구)/옥탑(연면적 제외) → 층 모호라 △",
-   "text": " 선릉 직주 근접 l 세미분리형 l 깔끔저렴한 원룸",
-   "built": "2000",
-   "commute": 24,
-   "building": {
-    "main": "단독주택",
-    "ground": 3,
-    "under": 1,
-    "households": 12,
-    "approved": "2000",
-    "floors": [
-     {
-      "n": -1,
-      "use": "under",
-      "label": "다가구주택(2가구) · 주차장"
-     },
-     {
-      "n": 1,
-      "use": "home",
-      "label": "다가구주택(4가구)"
-     },
-     {
-      "n": 2,
-      "use": "home",
-      "label": "다가구주택(4가구)"
-     },
-     {
-      "n": 3,
-      "use": "home",
-      "label": "다가구주택(2가구)"
-     },
-     {
-      "n": 99,
-      "use": "home",
-      "label": "옥탑(연면적 제외)"
-     }
-    ]
-   },
-   "broker": null,
-   "coord": {
-    "lat": 37.5057522269643,
-    "lon": 127.042874885064,
-    "approx": false
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "naver",
    "url": "https://fin.land.naver.com/articles/2665448530",
    "dong": "양재동",
    "jibun": "275-1",
@@ -7808,25 +7677,77 @@
   },
   {
    "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6b11037da489bc20f0ef2e84",
-   "dong": "양재동",
+   "url": "https://www.dabangapp.com/room/6b0686eaec84883c923ff8fb",
+   "dong": "대치동",
    "jibun": null,
-   "deposit": 500,
+   "deposit": 1000,
    "rent": 50,
-   "fee": 5,
-   "real": 52,
-   "m2": 19.83,
-   "floor": "2",
+   "fee": 0,
+   "real": 50,
+   "m2": 20.52,
+   "floor": "저",
    "grade": "?",
    "note": "지번 없음",
-   "text": "사무실겸 주거가능  사업자등록가능 오픈형원룸씩 근생, ",
+   "text": "무조건 BEST만 추천드립니다.",
    "built": "",
    "commute": null,
    "building": null,
    "broker": null,
    "coord": {
-    "lat": 37.4690152284984,
-    "lon": 127.045449640331,
+    "lat": 37.5048513898996,
+    "lon": 127.058555225942,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b11173128139c03b6925eee",
+   "dong": "반포동",
+   "jibun": null,
+   "deposit": 100,
+   "rent": 50,
+   "fee": 7,
+   "real": 52,
+   "m2": 23.14,
+   "floor": "저",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "ㅁ365일 오픈ㅁ신논현역 3분 초특가 가성비 분리형 원",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5052351024895,
+    "lon": 127.022622965869,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6af1621710f59533229b0148",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 100,
+   "rent": 50,
+   "fee": 7,
+   "real": 52,
+   "m2": 26.44,
+   "floor": "",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "o월세 가드결제가능o리모델링 완료 화이트 대리석",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.50453,
+    "lon": 127.039283,
     "approx": true
    },
    "junip": null,
@@ -7857,58 +7778,6 @@
    },
    "junip": null,
    "status": "kept"
-  },
-  {
-   "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6b1117a2d3ecd27aa49c7072",
-   "dong": "반포동",
-   "jibun": null,
-   "deposit": 100,
-   "rent": 50,
-   "fee": 9,
-   "real": 54,
-   "m2": 26.44,
-   "floor": "저",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "ㅁ365일 오픈ㅁNo.1 가성비 이 가격에 풀옵션이라니",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.5055652843839,
-    "lon": 127.020218345285,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6afa99af5497be4322582cc4",
-   "dong": "역삼동",
-   "jibun": null,
-   "deposit": 50,
-   "rent": 50,
-   "fee": 9,
-   "real": 54,
-   "m2": 9.91,
-   "floor": "3",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "초 저렴 풀옵션 원룸",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.5041089062922,
-    "lon": 127.040669226836,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
   },
   {
    "src": "dabang",
@@ -8042,6 +7911,32 @@
   },
   {
    "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6aeac2858685bc76a0686fc7",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 55,
+   "rent": 55,
+   "fee": 8,
+   "real": 58,
+   "m2": 28.83,
+   "floor": "저",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "l 24시간 친절상담 l- 가성비 만점 주방 세미분리형",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.496496,
+    "lon": 127.037067,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
    "url": "https://www.dabangapp.com/room/6b0fcab989c948078b22fbeb",
    "dong": "반포동",
    "jibun": null,
@@ -8065,6 +7960,32 @@
    },
    "junip": null,
    "status": "kept"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b1117284d29b37d1494fb20",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 55,
+   "rent": 55,
+   "fee": 9,
+   "real": 59,
+   "m2": 19.83,
+   "floor": "고",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "ㅁNew업데이트ㅁ 붙박이가 미쳤어요 역삼동 중심부에 이",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5056388586847,
+    "lon": 127.038737351955,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
   },
   {
    "src": "dabang",
@@ -8223,8 +8144,8 @@
    "status": "new"
   },
   {
-   "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6a72d52726f9704d2f80e364",
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20153885",
    "dong": "도곡동",
    "jibun": null,
    "deposit": 1000,
@@ -8243,6 +8164,84 @@
    "coord": {
     "lat": 37.486912,
     "lon": 127.038521,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b0a24c8e2e3bd643dddd65e",
+   "dong": "양재동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 55,
+   "fee": 5,
+   "real": 60,
+   "m2": 23.14,
+   "floor": "중",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "양재동분리형원룸  풀옵션. 입주는빨리가능",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.4714694727466,
+    "lon": 127.047763535841,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b0ceaa18012425a0e55785e",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 60,
+   "rent": 55,
+   "fee": 10,
+   "real": 60,
+   "m2": 33.13,
+   "floor": "2",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "베란다가 이쁘고 아득한 원룸",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5066153491614,
+    "lon": 127.046029829548,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6af6978e196df048e4727ed4",
+   "dong": "양재동",
+   "jibun": null,
+   "deposit": 2000,
+   "rent": 50,
+   "fee": 6,
+   "real": 61,
+   "m2": 16.52,
+   "floor": "2",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "풀옵션 원룸 전입가능",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.469255,
+    "lon": 127.043149,
     "approx": true
    },
    "junip": null,
@@ -8353,8 +8352,8 @@
    "status": "kept"
   },
   {
-   "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6afec186a517fc763a79f190",
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20253492",
    "dong": "역삼동",
    "jibun": null,
    "deposit": 500,
@@ -8373,32 +8372,6 @@
    "coord": {
     "lat": 37.4950411608134,
     "lon": 127.041075988427,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6b0fca870850290ba6438651",
-   "dong": "역삼동",
-   "jibun": null,
-   "deposit": 60,
-   "rent": 60,
-   "fee": 9,
-   "real": 64,
-   "m2": 30.0,
-   "floor": "3",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "o실시간 업뎃o 지상층 가성비 만점 주방분리형 원룸.",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.5055928033504,
-    "lon": 127.035222653534,
     "approx": true
    },
    "junip": null,
@@ -8425,6 +8398,32 @@
    "coord": {
     "lat": 37.4915276,
     "lon": 127.0332068,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b111702fcabdd7aa4b5436a",
+   "dong": "반포동",
+   "jibun": null,
+   "deposit": 60,
+   "rent": 60,
+   "fee": 9,
+   "real": 64,
+   "m2": 19.83,
+   "floor": "2",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "ㅁNew업데이트ㅁ반포동 리모델링 풀컨디션 가성비 원룸",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5069681740727,
+    "lon": 127.021260444811,
     "approx": true
    },
    "junip": null,
@@ -8900,32 +8899,6 @@
   },
   {
    "src": "peterpan",
-   "url": "https://www.peterpanz.com/house/20250913",
-   "dong": "역삼동",
-   "jibun": null,
-   "deposit": 1000,
-   "rent": 55,
-   "fee": 10,
-   "real": 65,
-   "m2": 24.8,
-   "floor": "4",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "역삼역 인근 애완가능. 저렴하고 크기좋은 원룸",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.5064399,
-    "lon": 127.0396321,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "peterpan",
    "url": "https://www.peterpanz.com/house/20254772",
    "dong": "역삼동",
    "jibun": null,
@@ -9023,6 +8996,84 @@
    "coord": {
     "lat": 37.4835565,
     "lon": 127.0379364,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "dabang",
+   "url": "https://www.dabangapp.com/room/6b0682f427dd1628093ba4cd",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 60,
+   "fee": 5,
+   "real": 65,
+   "m2": 23.14,
+   "floor": "중",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "무조건BEST만소개해드립니다",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.4944997474842,
+    "lon": 127.031617131276,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/19664163",
+   "dong": "개포동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 55,
+   "fee": 10,
+   "real": 65,
+   "m2": 20.1,
+   "floor": "3",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "가성비 깔끔한 원룸",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.4756797,
+    "lon": 127.0471181,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20244903",
+   "dong": "역삼동",
+   "jibun": null,
+   "deposit": 70,
+   "rent": 60,
+   "fee": 10,
+   "real": 65,
+   "m2": 14.29,
+   "floor": "14",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "역세권 코앞 화이트톤 복층 오피스텔",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.50672,
+    "lon": 127.033124,
     "approx": true
    },
    "junip": null,
@@ -9231,6 +9282,32 @@
    "coord": {
     "lat": 37.4975768,
     "lon": 127.0352213,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20219815",
+   "dong": "도곡동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 57,
+   "fee": 10,
+   "real": 67,
+   "m2": 25.4,
+   "floor": "2",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "양재역 깔끔한 원룸",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.487363,
+    "lon": 127.0348976,
     "approx": true
    },
    "junip": null,
@@ -9446,32 +9523,6 @@
   },
   {
    "src": "dabang",
-   "url": "https://www.dabangapp.com/room/6b0ff499f9f7e031b07548cb",
-   "dong": "논현동",
-   "jibun": null,
-   "deposit": 1000,
-   "rent": 55,
-   "fee": 15,
-   "real": 70,
-   "m2": 23.14,
-   "floor": "저",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "++소중한 시간 아끼고 싶으신 분들만++",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.5077476368901,
-    "lon": 127.027889206575,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
-  },
-  {
-   "src": "dabang",
    "url": "https://www.dabangapp.com/room/6b111801fbb88f03b65e949b",
    "dong": "역삼동",
    "jibun": null,
@@ -9517,6 +9568,58 @@
    "coord": {
     "lat": 37.5030198,
     "lon": 127.062001,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20164759",
+   "dong": "대치동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 60,
+   "fee": 10,
+   "real": 70,
+   "m2": 21.49,
+   "floor": "6",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "도곡초 인근. 가성비 좋은 옥탑 원룸",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5005811,
+    "lon": 127.0580729,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "peterpan",
+   "url": "https://www.peterpanz.com/house/20220667",
+   "dong": "대치동",
+   "jibun": null,
+   "deposit": 1000,
+   "rent": 60,
+   "fee": 10,
+   "real": 70,
+   "m2": 23.17,
+   "floor": "6",
+   "grade": "?",
+   "note": "지번 없음",
+   "text": "전입0즉시입주0 가성비 분리형 풀옵션 ",
+   "built": "",
+   "commute": null,
+   "building": null,
+   "broker": null,
+   "coord": {
+    "lat": 37.5005812,
+    "lon": 127.0580729,
     "approx": true
    },
    "junip": null,
@@ -9573,32 +9676,6 @@
    },
    "junip": null,
    "status": "kept"
-  },
-  {
-   "src": "peterpan",
-   "url": "https://www.peterpanz.com/house/20253524",
-   "dong": "반포동",
-   "jibun": null,
-   "deposit": 2000,
-   "rent": 60,
-   "fee": 10,
-   "real": 75,
-   "m2": 26.45,
-   "floor": "4",
-   "grade": "?",
-   "note": "지번 없음",
-   "text": "신논현역 역세권. 가성비 좋은 분리형 원룸",
-   "built": "",
-   "commute": null,
-   "building": null,
-   "broker": null,
-   "coord": {
-    "lat": 37.505255,
-    "lon": 127.0221664,
-    "approx": true
-   },
-   "junip": null,
-   "status": "new"
   },
   {
    "src": "dabang",
@@ -13222,6 +13299,154 @@
   },
   {
    "src": "naver",
+   "url": "https://fin.land.naver.com/articles/2665826319",
+   "dong": "대치동",
+   "jibun": "954-1",
+   "deposit": 1000,
+   "rent": 60,
+   "fee": 10,
+   "real": 70,
+   "m2": 25,
+   "floor": "2/7",
+   "grade": "✕",
+   "note": "공동주택, 지상8, 승인2003, 근린생활시설",
+   "text": " 삼성역3,4번출구 뒷편 깔끔한 원룸월세  , 인근 직",
+   "built": "2003",
+   "commute": null,
+   "building": {
+    "main": "공동주택",
+    "ground": 8,
+    "under": 0,
+    "households": 15,
+    "approved": "2003",
+    "floors": [
+     {
+      "n": 1,
+      "use": "home",
+      "label": "계단실,주차관리실"
+     },
+     {
+      "n": 2,
+      "use": "shop",
+      "label": "근린생활시설"
+     },
+     {
+      "n": 3,
+      "use": "shop",
+      "label": "근린생활시설"
+     },
+     {
+      "n": 4,
+      "use": "home",
+      "label": "다세대주택 (6세대)"
+     },
+     {
+      "n": 5,
+      "use": "home",
+      "label": "다세대주택 (6세대)"
+     },
+     {
+      "n": 6,
+      "use": "home",
+      "label": "다세대주택 (3세대)"
+     },
+     {
+      "n": 7,
+      "use": "home",
+      "label": "다세대주택"
+     },
+     {
+      "n": 8,
+      "use": "home",
+      "label": "다세대주택"
+     }
+    ]
+   },
+   "broker": null,
+   "coord": {
+    "lat": 37.5055004,
+    "lon": 127.0601984,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "naver",
+   "url": "https://fin.land.naver.com/articles/2665826732",
+   "dong": "대치동",
+   "jibun": "954-1",
+   "deposit": 1000,
+   "rent": 60,
+   "fee": 10,
+   "real": 70,
+   "m2": 25,
+   "floor": "2/7",
+   "grade": "✕",
+   "note": "공동주택, 지상8, 승인2003, 근린생활시설",
+   "text": " 삼성역 3,4번 출구 뒷편 안전한 곳의 원룸 ",
+   "built": "2003",
+   "commute": null,
+   "building": {
+    "main": "공동주택",
+    "ground": 8,
+    "under": 0,
+    "households": 15,
+    "approved": "2003",
+    "floors": [
+     {
+      "n": 1,
+      "use": "home",
+      "label": "계단실,주차관리실"
+     },
+     {
+      "n": 2,
+      "use": "shop",
+      "label": "근린생활시설"
+     },
+     {
+      "n": 3,
+      "use": "shop",
+      "label": "근린생활시설"
+     },
+     {
+      "n": 4,
+      "use": "home",
+      "label": "다세대주택 (6세대)"
+     },
+     {
+      "n": 5,
+      "use": "home",
+      "label": "다세대주택 (6세대)"
+     },
+     {
+      "n": 6,
+      "use": "home",
+      "label": "다세대주택 (3세대)"
+     },
+     {
+      "n": 7,
+      "use": "home",
+      "label": "다세대주택"
+     },
+     {
+      "n": 8,
+      "use": "home",
+      "label": "다세대주택"
+     }
+    ]
+   },
+   "broker": null,
+   "coord": {
+    "lat": 37.5055004,
+    "lon": 127.0601984,
+    "approx": true
+   },
+   "junip": null,
+   "status": "new"
+  },
+  {
+   "src": "naver",
    "url": "https://fin.land.naver.com/articles/2660071341",
    "dong": "역삼동",
    "jibun": "638-13",
@@ -13880,24 +14105,24 @@
  ],
  "update": {
   "prev": "2026-11-19",
-  "asof": "2026-12-03",
-  "snap": "20261203-18",
-  "scanned": 5501,
-  "relisted": 51,
-  "fresh": 3964,
-  "fresh_judged": 195,
+  "asof": "2026-12-04",
+  "snap": "20261204-10",
+  "scanned": 5474,
+  "relisted": 53,
+  "fresh": 4155,
+  "fresh_judged": 213,
   "kept": {
-   "○": 8,
+   "○": 7,
    "△": 12,
    "○_prev": 19,
    "△_prev": 28
   },
   "new": {
    "○": 34,
-   "△": 52,
-   "?": 44,
+   "△": 51,
+   "?": 52,
    "⚠": 6,
-   "✕": 29
+   "✕": 31
   },
   "removed": [
    {
@@ -14057,6 +14282,18 @@
     "grade": "○"
    },
    {
+    "src": "naver",
+    "url": "https://fin.land.naver.com/articles/2659318233",
+    "dong": "역삼동",
+    "jibun": "752-40",
+    "deposit": 1000,
+    "rent": 55,
+    "fee": 15,
+    "real": 70,
+    "floor": "2/5",
+    "grade": "○"
+   },
+   {
     "src": "zigbang",
     "url": "https://www.zigbang.com/home/oneroom/items/51224975",
     "dong": "양재동",
@@ -14102,6 +14339,18 @@
     "fee": 0,
     "real": 56,
     "floor": "저/3",
+    "grade": "△"
+   },
+   {
+    "src": "naver",
+    "url": "https://fin.land.naver.com/articles/2659282696",
+    "dong": "역삼동",
+    "jibun": "689-21",
+    "deposit": 300,
+    "rent": 55,
+    "fee": 7,
+    "real": 58,
+    "floor": "저/5",
     "grade": "△"
    },
    {
@@ -14246,6 +14495,18 @@
     "fee": 20,
     "real": 70,
     "floor": "고/20",
+    "grade": "△"
+   },
+   {
+    "src": "naver",
+    "url": "https://fin.land.naver.com/articles/2659456318",
+    "dong": "역삼동",
+    "jibun": "691-10",
+    "deposit": 1000,
+    "rent": 60,
+    "fee": 10,
+    "real": 70,
+    "floor": "저/3",
     "grade": "△"
    },
    {
